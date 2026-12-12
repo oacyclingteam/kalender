@@ -99,7 +99,7 @@ Voor de winterperiode (**zondag 22 november 2026 t.e.m. 28 februari 2027**)
 is er een aparte, eenvoudigere kalender. Die staat los van de zomerkalender
 en heeft een eigen link:
 
-`https://oacyclingteam.github.io/kalender/winter/`
+`https://oact.be/winter/`
 
 De zomer- en winterkalender zijn twee afzonderlijke pagina's en verwijzen
 bewust **niet** naar elkaar.
@@ -153,8 +153,14 @@ de link bij `SHEET_CSV_URL` in `winter/index.html`. Verwijs bij
 2. Upload deze bestanden (via de GitHub-website: **Add file → Upload files**
    werkt prima, geen command line nodig).
 3. Ga naar **Settings → Pages**, kies branch `main`, map `/ (root)`, **Save**.
-4. Na 1–2 minuten is de site live op:
-   `https://oacyclingteam.github.io/kalender/`
+4. Na 1–2 minuten is de site live op `https://oact.be/` (de winterkalender op
+   `https://oact.be/winter/`).
+
+Het domein `oact.be` komt uit het bestand `CNAME` in de root van de repo.
+**Verwijder of wijzig dat bestand niet**, anders valt de site terug op
+`https://oacyclingteam.github.io/kalender/`. De DNS-instellingen van het
+domein staan bij de domeinregistrar; in **Settings → Pages** staat bij
+*Custom domain* `oact.be`.
 
 ## De Google Sheet vernieuwen
 
