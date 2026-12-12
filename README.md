@@ -53,12 +53,14 @@ GPX-bestanden uit deze repo (`gpx/2025/`, `gpx/2026/`, `gpx/2027/`,
 bestand op GitHub.
 
 **Deze lijst wordt niet manueel bijgehouden.** Een Google Apps Script
-(gekoppeld aan de club-Gmail) leest periodiek de GitHub-repo uit via de
-GitHub API en vult deze tab automatisch aan/bij. De datum/tijd bovenaan de
-tab ("Laatst bijgewerkt: …") toont wanneer het script voor het laatst gelopen
-heeft. Nieuwe of hernoemde GPX-bestanden in de repo verschijnen dus
-vanzelf in deze tab na de eerstvolgende scriptrun — je hoeft de tab zelf
-niet aan te vullen.
+(gekoppeld aan de club-Gmail) leest de GitHub-repo uit via de GitHub API en
+vult deze tab. Het script draait **niet automatisch**: kies bovenaan de
+Sheet het menu **GPX-lijst → Nu vernieuwen** na het toevoegen of hernoemen van
+GPX-bestanden. De datum/tijd bovenaan de tab ("Laatst bijgewerkt: …") toont
+wanneer dat voor het laatst gebeurd is. De code en het stappenplan om het
+script op te zetten staan in de beheerdersgids (bijlage A). Het GitHub-token
+staat in de Script Properties van het project (`GITHUB_TOKEN`), niet in de
+code of in deze repo.
 
 ## Een nieuwe rit toevoegen
 
@@ -74,6 +76,9 @@ kalender/
 ├── index.html          ← zomerkalender (1 bestand, geen build nodig)
 ├── winter/
 │   └── index.html      ← winterkalender (apart bestand, eigen URL)
+├── beheer/
+│   ├── gpx-lijst-script.gs               ← Apps Script voor de GPX-lijst in de Sheet
+│   └── OA-Kalender-Beheerdersgids.docx   ← beheerdersgids (Word)
 ├── gpx/
 │   ├── 2025/            ← archief
 │   ├── 2026/            ← archief
