@@ -57,16 +57,16 @@ function updateGpxLijst() {
 
 /**
  * Bestandsnaam -> routenaam, km en hm. Voorbeeld: OA27-Boom-Tml-99Km382hm.gpx
- * Ook de prefixen OACT- en Haecky- (map _Nieuw) worden herkend.
+ * Ook de prefixen OACT- en Haecky- (map _Nieuw) en GRVL- (map Gravel) worden herkend.
  */
 function parseGpxName_(fileName) {
   var base = fileName.replace(/\.gpx$/i, '');
-  var m = /^(?:OA\d{2}|OACT|Haecky)-(.+?)[-\s]+(\d+)\s*Km[-\s]*(\d+)\s*Hm$/i.exec(base);
+  var m = /^(?:OA\d{2}|OACT|Haecky|GRVL)-(.+?)[-\s]+(\d+)\s*Km[-\s]*(\d+)\s*Hm$/i.exec(base);
   if (m) {
     return { route: m[1].replace(/-/g, ' ').trim(), km: Number(m[2]), hm: Number(m[3]) };
   }
   // Naam volgt de conventie niet: toon de naam zonder prefix, km/hm blijven leeg.
-  return { route: base.replace(/^(?:OA\d{2}|OACT|Haecky)-/i, '').replace(/-/g, ' ').trim(), km: '', hm: '' };
+  return { route: base.replace(/^(?:OA\d{2}|OACT|Haecky|GRVL)-/i, '').replace(/-/g, ' ').trim(), km: '', hm: '' };
 }
 
 /** Geeft de inhoud van een map in de repo terug (GitHub Contents API). */
