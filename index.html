@@ -386,7 +386,7 @@
   // het gid-nummer verschilt per tabblad. Voor een nieuw seizoen pas je enkel SHEET_GID aan
   // (te vinden in de adresbalk van Google Sheets: ...edit?gid=123456789).
   var SHEET_PUB_KEY = "2PACX-1vSA-5wGlK2InBpsQqFwXksZXQTVPXICw64AOVAcYDNJRbcJ3RrFIldHea0AhH2WrUp9UlczOgmQMo_I";
-  var SHEET_GID = "166601378"; // <-- gid van het tabblad "2027 kalender" hier invullen
+  var SHEET_GID = "166601378"; // gid van het tabblad "2027 kalender"
   var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/" + SHEET_PUB_KEY + "/pub?gid=" + SHEET_GID + "&single=true&output=csv";
   var GPX_API_URL = "https://api.github.com/repos/oacyclingteam/kalender/contents/gpx/2027";
   var HEUVEL_THRESHOLD_HM = 500;
@@ -682,7 +682,7 @@
     if (groupFilter === 'a'){
       rowsHtml = renderGroupRow(ride.rit, ride.vertrek, ride.gpxMatchA, false, 'a');
     } else if (groupFilter === 'b'){
-      rowsHtml = renderGroupRow(ride.ritB || ride.rit, ride.vertrek, ride.gpxMatchB || ride.gpxMatchA, false, 'b');
+      rowsHtml = renderGroupRow(ride.ritB || ride.rit, ride.vertrek, (ride.ritB ? ride.gpxMatchB : ride.gpxMatchA), false, 'b');
     } else {
       rowsHtml = renderGroupRow(ride.rit, ride.vertrek, ride.gpxMatchA, hasB, 'a');
       if (hasB){
@@ -736,7 +736,7 @@
     var d = ride.date;
     var grp = heroActiveGroup(ride);
     var name = grp === 'b' ? (ride.ritB || ride.rit) : ride.rit;
-    var gpx = grp === 'b' ? (ride.gpxMatchB || ride.gpxMatchA) : ride.gpxMatchA;
+    var gpx = grp === 'b' ? (ride.ritB ? ride.gpxMatchB : ride.gpxMatchA) : ride.gpxMatchA;
     var kh = gpx ? extractKmHm(gpx.name) : {km:null,hm:null};
     var hasStats = kh.km !== null && kh.hm !== null;
     var isHill = hasStats && kh.hm > HEUVEL_THRESHOLD_HM;
