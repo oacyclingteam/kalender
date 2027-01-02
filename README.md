@@ -7,7 +7,7 @@ deze map.
 ## Hoe werkt het?
 
 1. **De kalender** staat in Google Sheets. Kolommen: `Datum | Vertrek | Rit | Rit B`.
-   - `Datum` in het formaat `01-Mar-2026`
+   - `Datum` in het formaat `07-Mar-2027` (Nederlandse maandnamen zoals `07-mrt-2027` werken ook)
    - `Vertrek` in het formaat `09h00`
    - `Rit` = naam van de rit voor **Groep A** (bv. `TISSELT`)
    - `Rit B` = naam van de rit voor **Groep B** — optioneel. Leeg laten (of
@@ -90,8 +90,8 @@ kalender/
 ```
 
 Voor een volgend zomerseizoen kan je een map `gpx/2028/` toevoegen; pas dan in
-`index.html` de regels `GPX_API_URL` en `GPX_RAW_BASE` bovenaan het script
-aan van `gpx/2027` naar `gpx/2028`.
+`index.html` de regel `GPX_API_URL` bovenaan het script aan van `gpx/2027`
+naar `gpx/2028`.
 
 ## Winterkalender
 
@@ -170,6 +170,7 @@ laadt). Er is ook een vernieuw-knop rechtsboven voor een directe update.
 
 Als je ooit de Google Sheet vervangt door een nieuwe: **File → Share →
 Publish to web**, tabblad kiezen, formaat **CSV**, publiceren, en de nieuwe
-link in `index.html` invullen bij `SHEET_CSV_URL`. Zorg dat de kolomvolgorde
+`SHEET_GID` (het nummer na `gid=` in de adresbalk van het tabblad) in
+`index.html` invullen; de sleutel `SHEET_PUB_KEY` wijzigt enkel bij een andere Sheet. Zorg dat de kolomvolgorde
 `Datum | Vertrek | Rit | Rit B` blijft — anders leest de website de
 groepsritten fout in.
